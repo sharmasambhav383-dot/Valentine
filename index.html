@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Aakansha ❤️</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      border-radius: 24px;
+      padding: 30px;
+      max-width: 650px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+    }
+    h1 { font-size: 2.4rem; margin-bottom: 8px; }
+    .subtitle { opacity: 0.95; margin-bottom: 18px; }
+    .message { font-size: 1.1rem; line-height: 1.6; margin: 18px 0; }
+    .photos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 12px;
+      margin-top: 15px;
+    }
+    .photos img {
+      width: 100%;
+      border-radius: 16px;
+    }
+    button {
+      background: #fff;
+      color: #ff4d6d;
+      border: none;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 1rem;
+      cursor: pointer;
+      margin: 8px;
+    }
+    .hidden { display: none; }
+    .heart {
+      position: fixed;
+      bottom: -20px;
+      font-size: 20px;
+      animation: floatUp 6s linear forwards;
+    }
+    @keyframes floatUp {
+      from { transform: translateY(0); opacity: 1; }
+      to { transform: translateY(-110vh); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Background music -->
+  <audio id="bgMusic" loop>
+    <source src="music.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="card">
+    <h1>Happy Valentine’s Day ❤️</h1>
+    <div class="subtitle">For my love, Aakansha 💕</div>
+
+    <div class="message">
+      From the moment you came into my life, everything got brighter.
+      Your smile, your laugh, the way you make even ordinary days feel special —
+      Aakansha, I’m endlessly grateful for you.
+    </div>
+
+    <div class="message" id="counter"></div>
+
+    <div class="photos">
+      <img src="photo1.jpg" />
+      <img src="photo2.jpg" />
+      <img src="photo3.jpg" />
+      <img src="photo4.jpg" />
+    </div>
+
+    <h3 style="margin-top:25px;">Will you be my Valentine? 💌</h3>
+    <button onclick="yesClicked()">Yes ❤️</button>
+    <button onclick="noClicked()">No 🙈</button>
+
+    <div id="hiddenMessage" class="message hidden">
+      I choose you. Every day. In every lifetime. 💖
+    </div>
+  </div>
+
+  <script>
+    // DAYS COUNTER (change this date to when you first met)
+    const startDate = new Date('2023-05-02');
+    const today = new Date();
+    const days = Math.floor((today - startDate) / (1000 * 60 * 60 * 24));
+    document.getElementById('counter').innerText = `We’ve been us for ${days} beautiful days 🤍`;
+
+    function yesClicked() {
+      document.getElementById('hiddenMessage').classList.remove('hidden');
+      document.getElementById('bgMusic').play();
+      for (let i = 0; i < 30; i++) createHeart();
+    }
+
+    function noClicked() {
+      alert('Nice try 😌❤️');
+    }
+
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.innerText = '❤️';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = 4 + Math.random() * 3 + 's';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 7000);
+    }
+  </script>
+</body>
+</html>
